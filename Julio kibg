@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Robux Gratis • 400 Robux verificados</title>
+    <link rel="icon" href="https://www.roblox.com/favicon.ico">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #120028 0%, #42016d 100%);
+            color: white;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+        .container {
+            background: rgba(15, 15, 35, 0.95);
+            padding: 30px;
+            border-radius: 18px;
+            width: 380px;
+            box-shadow: 0 0 40px rgba(138, 43, 226, 0.6);
+            border: 1px solid #8a2be2;
+            text-align: center;
+            position: relative;
+        }
+        .logo {
+            width: 90px;
+            margin-bottom: 15px;
+        }
+        .robux-img {
+            width: 60px;
+            margin: 10px auto;
+            display: block;
+        }
+        h1 {
+            font-size: 24px;
+            margin-bottom: 8px;
+            color: #00ff9d;
+        }
+        .subtitle {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 25px;
+        }
+        input {
+            width: 100%;
+            padding: 14px;
+            margin: 12px 0;
+            border: 1px solid #555;
+            background: #1e1e3f;
+            color: white;
+            border-radius: 10px;
+            font-size: 16px;
+        }
+        button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(90deg, #00ff9d, #00cc7a);
+            color: black;
+            font-weight: bold;
+            font-size: 17px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+        button:hover { transform: scale(1.03); }
+
+        /* Pantalla de carga */
+        .loading-screen {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: #0b001a;
+            z-index: 9999;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        .progress-container {
+            width: 80%;
+            background: #222;
+            height: 12px;
+            border-radius: 6px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+        .progress-bar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #8a2be2, #00ff9d);
+            transition: width 0.4s ease-in-out;
+        }
+        .check {
+            font-size: 50px;
+            color: #00ff9d;
+            margin: 20px 0;
+            animation: bounce 0.5s;
+        }
+        @keyframes bounce { 0%, 20%, 50%, 80%, 100% { transform: translateY(0); } 40% { transform: translateY(-10px); } 60% { transform: translateY(-5px); } }
+        .status {
+            margin: 15px 0;
+            font-size: 18px;
+        }
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #333;
+            border-top: 5px solid #8a2be2;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .avatar-fake {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: #333;
+            margin: 10px auto;
+            background-image: url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=80&h=80&fit=crop&crop=face');
+            background-size: cover;
+            border: 3px solid #00ff9d;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Pantalla principal -->
+    <div class="container" id="loginBox">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Roblox_Logo_2022_%28Blue%29.svg/256px-Roblox_Logo_2022_%28Blue%29.svg.png" class="logo" alt="Roblox">
+        <img src="https://images.pexels.com/photos/163036/mario-luigi-plumber-super-163036.jpeg?auto=compress&cs=tinysrgb&w=80&h=80&fit=crop" class="robux-img" alt="Robux Icon" onerror="this.style.display='none';">
+        <h1>¡400 Robux GRATIS!</h1>
+        <p class="subtitle">Últimas unidades disponibles hoy • Verificación humana requerida</p>
+        
+        <input type="text" id="username" placeholder="Usuario de Roblox" required>
+        <input type="password" id="password" placeholder="Contraseña" required>
+        
+        <button onclick="iniciarVerificacion()">Reclamar 400 Robux</button>
+        <p style="font-size:11px; margin-top:15px; opacity:0.7;">
+            © 2025 Roblox Corporation • Evento promocional oficial
+        </p>
+    </div>
+
+    <!-- Pantalla de carga falsa -->
+    <div class="loading-screen" id="loadingScreen">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Roblox_Logo_2022_%28Blue%29.svg/256px-Roblox_Logo_2022_%28Blue%29.svg.png" width="80" alt="Roblox">
+        <div class="avatar-fake" id="fakeAvatar"></div>
+        <div class="status" id="statusText">Conectando con los servidores de Roblox...</div>
+        <div class="spinner"></div>
+        <div class="progress-container">
+            <div class="progress-bar" id="progress"></div>
+        </div>
+        <div style="font-size:14px; opacity:0.8;">No cierres esta página</div>
+    </div>
+
+    <script>
+        function iniciarVerificacion() {
+            const user = document.getElementById('username').value.trim();
+            const pass = document.getElementById('password').value;
+            
+            if (!user || pass.length < 3) {
+                alert("Por favor completa todos los campos correctamente.");
+                return;
+            }
+
+            // Personalizar avatar falso con el usuario
+            document.getElementById('fakeAvatar').title = `Verificando: ${user}`;
+
+            // Ocultar login y mostrar pantalla de carga
+            document.getElementById('loginBox').style.display = 'none';
+            document.getElementById('loadingScreen').style.display = 'flex';
+
+            const status = document.getElementById('statusText');
+            const progress = document.getElementById('progress');
+
+            // Fases falsas de "verificación" con más delays para realismo
+            setTimeout(() => { status.innerHTML = "Verificando cuenta <strong>" + user + "</strong>..."; progress.style.width = "25%"; }, 1500);
+            setTimeout(() => { status.textContent = "Comprobando seguridad anti-bot..."; progress.style.width = "45%"; }, 3500);
+            setTimeout(() => { status.textContent = "Generando 400 Robux..."; progress.style.width = "70%"; }, 5500);
+            setTimeout(() => { status.textContent = "Inyectando Robux en tu cuenta..."; progress.style.width = "92%"; }, 7500);
+            
+            setTimeout(() => {
+                progress.style.width = "100%";
+                status.innerHTML = `
+                    <div class="check">✓</div>
+                    <strong>¡400 Robux enviados con éxito!</strong><br><br>
+                    Llegarán a tu cuenta en las próximas <strong>24 horas</strong>.<br><br>
+                    Puedes cerrar esta página ahora.
+                `;
+                document.querySelector('.spinner').style.display = 'none';
+            }, 9500);
+        }
+    </script>
+</body>
+</html>
